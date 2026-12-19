@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend | Student Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2>💰 SmartSpend</h2>
+        <p class="tagline">Manage Money Smartly</p>
+
+        <nav>
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#transactions">💳 Transactions</a>
+            <a href="#budget">🎯 Budget</a>
+            <a href="#analytics">📊 Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Student Expense Tracker</p>
+            <small>Smart financial habits start here.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to SmartSpend!</p>
+            </div>
+            <div class="date" id="currentDate"></div>
+        </header>
+
+        <section id="dashboard" class="summary">
+            <div class="card balance-card">
+                <p>Total Balance</p>
+                <h2 id="balance">₹0.00</h2>
+                <span>Available money</span>
+            </div>
+
+            <div class="card income-card">
+                <p>Total Income</p>
+                <h2 id="income">₹0.00</h2>
+                <span>Money received</span>
+            </div>
+
+            <div class="card expense-card">
+                <p>Total Expenses</p>
+                <h2 id="expenses">₹0.00</h2>
+                <span>Money spent</span>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel" id="transactions">
+                <h2>Add New Transaction</h2>
+
+                <form id="transactionForm">
+                    <label>Description</label>
+                    <input type="text" id="description"
+                        placeholder="e.g. Lunch, Bus ticket" required>
+
+                    <label>Amount (₹)</label>
+                    <input type="number" id="amount"
+                        placeholder="Enter amount" min="0.01"
+                        step="0.01" required>
+
+                    <label>Transaction Type</label>
+                    <select id="type">
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn">
+                        + Add Transaction
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel" id="budget">
+                <h2>Monthly Budget</h2>
+
+                <label>Set your budget (₹)</label>
+                <input type="number" id="budgetInput"
+                    placeholder="Enter monthly budget" min="1">
+
+                <button id="setBudget" class="primary-btn">
+                    Set Budget
+                </button>
+
+                <div class="budget-info">
+                    <p>Budget: <strong id="budgetAmount">₹0</strong></p>
+                    <p>Spent: <strong id="budgetSpent">₹0</strong></p>
+                    <p>Remaining: <strong id="budgetRemaining">₹0</strong></p>
+                </div>
+
+                <div class="progress-bg">
+                    <div id="budgetProgress"></div>
+                </div>
+
+                <p id="budgetStatus">Set a budget to get started.</p>
+            </div>
+
+        </section>
+
+        <section class="content-grid lower-grid">
+
+            <div class="panel">
+                <h2>Expense Analytics</h2>
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <div class="panel">
+                <h2>Spending Insights</h2>
+                <div id="insights">
+                    <p>Add transactions to see your spending insights.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel history-panel">
+            <div class="history-heading">
+                <h2>Recent Transactions</h2>
+                <select id="filter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+                </select>
+            </div>
+
+            <div id="transactionList">
+                <p class="empty">No transactions yet.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 SmartSpend | Student Expense Tracker</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
